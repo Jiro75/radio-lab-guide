@@ -1,0 +1,13 @@
+# Working copies and course files, not part of the site
+Radio Website/
+*.pdf
+
+# Editor and OS clutter
+*.ps1
+Thumbs.db
+.DS_Store
+.vscode/
+
+# Handwritten notes, not used on the site
+images/p14.jpeg
+images/p15.jpeg

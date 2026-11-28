@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Build the Heart of an AM Radio: DIY Guide, Milestone 1</title>
-<meta name="description" content="A DIY guide to building the tuner and detector of an AM radio, with the journey and the challenges.">
+<title>Build the Heart of an AM Radio: DIY Guide, Milestones 1 and 2</title>
+<meta name="description" content="A DIY guide to building the tuner and detector of an AM radio, with the journey and the challenges. Milestone 2 adds the amplifier.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0f14;--panel:#121923;--line:#223042;--tx:#e6edf5;--mut:#8fa3b8;--cu:#e39a4a;--sig:#4fd1c5;--bad:#ff7a7a}
@@ -45,13 +45,27 @@ input.n{width:84px;background:#0a1017;border:1px solid var(--line);color:var(--t
 #lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;cursor:zoom-out}#lb.on{display:grid}#lb img{max-width:94vw;max-height:92vh;border-radius:10px}
 footer{padding:50px 5vw;text-align:center;color:var(--mut);border-top:1px solid var(--line);font-size:14px}footer a{color:var(--cu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+nav b{align-self:center;color:var(--sig);font:600 11px 'JetBrains Mono',monospace;letter-spacing:.12em;padding:0 2px 0 12px}
+canvas.cv{width:100%;height:250px;background:#0a1017;border-radius:14px;border:1px solid var(--line);display:block}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.note{color:var(--mut);font-size:14px}
+#sch2,#lay{width:100%;background:#0a1017;border-radius:14px;border:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:80px 1fr;gap:10px;align-items:center;margin:12px 0;font:13px 'JetBrains Mono',monospace}
+.bl{display:flex;align-items:center;gap:8px;margin:3px 0}
+.bl i{display:block;flex:none;height:14px;border-radius:7px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.rv.in .bl i{width:var(--w)}.bl i.q{background:var(--cu)}.bl i.m{background:var(--sig)}
+.bl em{font-style:normal;color:var(--mut);font-size:12px}
+.leg{display:flex;gap:18px;font:12px 'JetBrains Mono',monospace;color:var(--mut)}
+.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--cu)}.leg span.m:before{background:var(--sig)}
+td.dim,td.dim *{color:var(--mut)}
+
 </style></head><body>
-<nav id="nav"><a href="#top">Start</a><a href="#how">How it works</a><a href="#parts">Parts</a><a href="#theory">Theory</a><a href="#predict">Predict</a><a href="#coil">Coil</a><a href="#detector">Detector</a><a href="#crisis">Instrument crisis</a><a href="#measure">Measure</a><a href="#m2">M2</a></nav>
+<nav id="nav"><a href="#top">Start</a><b>M1</b><a href="#how">How it works</a><a href="#parts">Parts</a><a href="#theory">Theory</a><a href="#predict">Predict</a><a href="#coil">Coil</a><a href="#detector">Detector</a><a href="#crisis">Instrument crisis</a><a href="#measure">Measure</a><b>M2</b><a href="#m2">Why gain</a><a href="#m2-board">Board 1&prime;</a><a href="#m2-bias">Bias</a><a href="#m2-build">Build</a><a href="#m2-trouble">Interference</a><a href="#m2-measure">Measure</a><a href="#m2-next">M3</a></nav>
 
 <header class="hero" id="top">
- <div><div class="tag">ELEG103 · Lab 2 · Milestone 1</div>
+ <div><div class="tag">ELEG103 &middot; Labs 2 and 3 &middot; Milestones 1 and 2</div>
  <h1>Build the heart of an <em>AM radio</em></h1>
- <p class="lead">A coil, a variable capacitor and one diode. This is a hands-on guide to the tuner and detector, written while we built it, including everything that went wrong on the way.</p>
+ <p class="lead">A coil, a variable capacitor and one diode. This is a hands-on guide to the tuner and detector, written while we built it, including everything that went wrong on the way. Milestone 2 adds the amplifier.</p>
  <a class="btn" href="#how">Start the journey</a>
  <div class="tune"><div class="tag">Turn the knob (drag the 3D model too)</div>
  <input id="cap" type="range" min="20" max="280" value="150" aria-label="Tuning capacitance">
@@ -135,10 +149,131 @@ Turns <input class="n" id="wn" type="number" value="75"> Diameter (mm) <input cl
 <div class="grid"><figure><img src="images/p1.jpg" alt="Oscilloscope showing a sine near 1.126 MHz" loading="lazy"><figcaption>A scope capture: a clean sine at about 1.126 MHz.</figcaption></figure>
 <figure><img src="images/p7.jpg" alt="Function generator and Rigol oscilloscope on the bench" loading="lazy"><figcaption>Generator and scope in action.</figcaption></figure></div></section>
 
-<section class="step rv" id="m2"><div class="tag">Milestone 2</div><h2>To be continued<span class="dots"><span>.</span><span>.</span></span></h2>
-<p>M1 gave us a tuner that picks a frequency and a detector that finds the envelope. Next, the radio needs gain, so weak stations rise above the diode's dead zone and the sound can drive a speaker.</p>
-<div class="blocks"><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span>Gain</span><i>&rarr;</i><span class="done">Detector · M1</span><i>&rarr;</i><span>Gain</span><i>&rarr;</i><span>Sound</span></div>
-<p style="color:var(--mut)">This section will grow as the next milestone is built.</p></section>
+<section class="step rv" id="m2"><div class="tag">Milestone 2 · Step 1 · Why gain</div>
+<h2>A station arrives as microvolts. A diode wants tenths of a volt.</h2>
+<p>M1 gave us a tank that picks one station and a detector that follows its peaks. It also showed us the detector's weakness: its diode needs a few tenths of a volt before it conducts well, and a station reaches the coil as millivolts or less. So M2 does the obvious thing: <b>amplify the station first, at its own frequency, and detect it afterwards</b>. Move the slider and watch the diode wake up.</p>
+<div class="blocks"><span>waves from the air</span><i>&rarr;</i><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span class="done">RF gain · M2</span><i>&rarr;</i><span class="done">Detector · M2</span><i>&rarr;</i><span>Gain, later</span><i>&rarr;</i><span>Sound</span></div>
+<canvas class="cv" id="gd" aria-label="A tiny input signal and the amplified output compared with the diode's threshold"></canvas>
+<div class="pills" id="gp"><button data-g="1">No amplifier</button><button data-g="665">Qucs-S at 1 MHz (665)</button><button data-g="978" class="on">Our board at 1 MHz (978)</button><button data-g="1417">Our board at 531 kHz (1417)</button></div>
+<div class="row"><span>Gain <b id="gv" style="color:var(--sig)">978</b> ×</span><input id="gg" type="range" min="1" max="1500" value="978" style="max-width:380px" aria-label="Amplifier gain"></div>
+<p class="note" id="gn"></p></section>
+
+<section class="step rv" id="m2-board"><div class="tag">Milestone 2 · Step 2 · Meet board 1′</div>
+<h2>Two gain stages and a detector, on top of M1's tank</h2>
+<p>Board 1′ has two common-emitter stages, Q1 and Q2, each a 2N3904 with 2 kΩ from the supply to its collector, as in lecture L05. A link of six turns wound over M1's coil takes the station off the tank, and a 1 kΩ potentiometer sets how much of it reaches Q1: the RF gain control that a strong station needs. Q2's collector then drives its own detector, a 1N4148 with 15 kΩ and 3.3 nF, just like M1's. Tap a part of the board to light it up.</p>
+<div class="pills" id="pills2"><button data-s="all" class="on">Whole board</button><button data-s="lnk">Link and gain control</button><button data-s="q1">Stage 1 · Q1</button><button data-s="q2">Stage 2 · Q2</button><button data-s="det">Detector</button><button data-s="pwr">Power</button></div>
+<svg id="sch2" viewBox="0 0 920 300" role="img" aria-label="Schematic of board 1 prime: link, two common-emitter stages, detector and power"></svg>
+<p class="note" id="sdesc">Tap a part of the board to see what it does.</p>
+<div class="grid g3">
+<div class="card"><h4>TP1</h4>The top of M1's tank, where the station first shows up.</div>
+<div class="card"><h4>TP2</h4>Q2's collector: the amplified station. This is where we read the gain.</div>
+<div class="card"><h4>TP3</h4>The detector's output, also called LEVEL. OUT is the same signal through 1 µF: the sound.</div></div>
+<div class="card scroll"><table><tr><th>Part</th><th>Qty</th><th>Its job</th></tr>
+<tr><td>2N3904 transistor</td><td>2</td><td>The two gain stages</td></tr>
+<tr><td>1N4148 diode</td><td>1</td><td>Detector</td></tr>
+<tr><td>1N5819 Schottky diode</td><td>1</td><td>Blocks the current if the cells go in backwards</td></tr>
+<tr><td>1 kΩ potentiometer</td><td>1</td><td>RF gain control</td></tr>
+<tr><td>2 kΩ and 100 kΩ</td><td>2 each</td><td>Collector resistor; bias from collector to base</td></tr>
+<tr><td>15 kΩ and 3.3 nF</td><td>1 each</td><td>Detector load, as in M1</td></tr>
+<tr><td>10 nF</td><td>2</td><td>Pass the signal in and between the stages</td></tr>
+<tr><td>220 Ω, 10 µF, 100 nF</td><td>1 each</td><td>Filter the supply</td></tr>
+<tr><td>1 µF</td><td>1</td><td>OUT, the sound</td></tr>
+<tr><td>Hook-up wire, about 1.5 m</td><td>1</td><td>The six-turn link</td></tr>
+<tr><td>Three AA cells and a holder</td><td>1</td><td>4.5 V supply</td></tr></table></div>
+<div class="card diy" style="margin-top:20px"><h4>DIY tip</h4>Hold a 2N3904 with its flat face toward you and its leads down: the emitter (E), base (B) and collector (C) run left to right. Check this before every transistor goes in.</div></section>
+
+<section class="step rv" id="m2-bias"><div class="tag">Milestone 2 · Step 3 · Predict first</div>
+<h2>One resistor sets each stage's bias</h2>
+<p>Each stage biases itself with a single 100 kΩ resistor from its collector to its base, instead of lecture L05's four. Going round the loop from the supply rail through R<sub>C</sub> and R<sub>F</sub> to the emitter, Kirchhoff's voltage law gives</p>
+<div class="card" style="font:15px 'JetBrains Mono',monospace;overflow-x:auto">V<sub>R</sub> = R<sub>C</sub>(I<sub>C</sub> + I<sub>B</sub>) + R<sub>F</sub>I<sub>B</sub> + V<sub>BE</sub><br>I<sub>E</sub> = (V<sub>R</sub> &minus; V<sub>BE</sub>) / (R<sub>C</sub> + R<sub>F</sub>/(β + 1)), V<sub>C</sub> = V<sub>BE</sub> + R<sub>F</sub>I<sub>B</sub></div>
+<p>The bias looks after itself: if I<sub>C</sub> grows, V<sub>C</sub> falls, and so does the base current through R<sub>F</sub>. We took β = 100 and V<sub>BE</sub> = 0.7 V, and a rail of 3.9 V: the three cells give 4.5 V, the 1N5819 drops about 0.15 V and the 220 Ω about half a volt. Change the numbers and see what moves.</p>
+<div class="card diy"><h4>Try it: the bias calculator</h4>
+β <input class="n" id="bb" type="number" value="100"> V<sub>R</sub> (V) <input class="n" id="bv" type="number" step="0.1" value="3.9"> R<sub>F</sub> (kΩ) <input class="n" id="bf" type="number" value="100"> R<sub>C</sub> (kΩ) <input class="n" id="bc" type="number" step="0.1" value="2">
+<p style="margin:10px 0 0">I<sub>E</sub> = <b id="bie" style="color:var(--cu)"></b> mA · I<sub>B</sub> = <b id="bib" style="color:var(--cu)"></b> µA · I<sub>C</sub> = <b id="bic" style="color:var(--cu)"></b> mA · V<sub>C</sub> = <b id="bvc" style="color:var(--sig)"></b> V<br>g<sub>m</sub> = <b id="bgm" style="color:var(--cu)"></b> mS · gain ceiling per stage g<sub>m</sub>R<sub>C</sub> = <b id="bgs" style="color:var(--cu)"></b> · two stages, ideal: about <b id="bg2" style="color:var(--cu)"></b></p></div>
+<p>That ceiling is a dream. Joined together, each stage loads the one before it, and R<sub>F</sub> feeds part of the output back to the base, so the real gain is lower. We also simulated the board in Qucs-S, as the lab prescribes: a 4.35 V supply standing for the cells and the 1N5819, a 10 kΩ and 10 Ω test divider at IN, and 15 pF from TP2 to ground for the scope's probe.</p>
+<div class="card scroll"><table><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>TP3 at rest (V)</th></tr>
+<tr><td>Hand</td><td>2.1</td><td>3.9</td><td>1.7596</td><td>1.7596</td><td>1.0596</td></tr>
+<tr><td>Qucs-S</td><td>2.27</td><td>3.85</td><td>1.6</td><td>1.56</td><td>1.02</td></tr>
+<tr><td>Measured</td><td><b>2.21</b></td><td><b>3.96</b></td><td><b>1.3</b></td><td><b>1.59</b></td><td><b>0.86</b></td></tr></table></div>
+<p class="note">Table 4: M2's operating point.</p>
+<div class="grid"><div class="card"><h4>What the table says</h4><ul>
+<li>Two stages of about 1.07 mA each give the hand current of 2.1 mA; Qucs-S and the board draw a little more.</li>
+<li>Both collectors sit between about 1.3 and 1.8 V on every row, far from the rail and the emitter: both transistors are active, as the bias should leave them.</li>
+<li>The stages match by hand but not in Qucs-S or on the board. Real 2N3904s are not exactly β = 100, and the detector hangs on Q2's collector.</li></ul></div>
+<div class="card"><h4>The detector at rest</h4><p>TP3 rests at 0.86 V on the board, 0.73 V below TP2's 1.59 V. That is the idea of M2's detector: its diode rests just conducting, held there by Q2's collector, so even a small signal moves it along the bend of its curve.</p></div></div></section>
+
+<section class="step rv" id="m2-build"><div class="tag">Milestone 2 · Step 4 · Build</div>
+<h2>Lay it out in a line, with the output far from the input</h2>
+<p>Gain at radio frequencies has one danger: any path from the output back to the input, even a few tenths of a picofarad between two wires, can turn an amplifier into an oscillator. Neighbouring rows of a breadboard couple through a few picofarads, so the layout is part of the circuit.</p>
+<svg id="lay" viewBox="0 0 900 200" role="img" aria-label="Breadboard layout in a line: input, Q1, Q2, detector, with at least ten rows between Q1 and Q2">
+<rect x="20" y="40" width="860" height="96" rx="10" fill="none" stroke="#223042" stroke-width="2"/>
+<path class="wire" d="M36,52H864"/><text x="40" y="48">GND rail</text><path class="wire" d="M36,126H864"/><text x="40" y="150">supply rail (after the 1N5819 and 220 Ω)</text>
+<rect class="part" x="60" y="66" width="150" height="46" rx="8"/><text x="135" y="94" text-anchor="middle">IN + pot</text>
+<rect class="part" x="270" y="66" width="110" height="46" rx="8"/><text x="325" y="94" text-anchor="middle">Q1</text>
+<rect class="part" x="540" y="66" width="110" height="46" rx="8"/><text x="595" y="94" text-anchor="middle">Q2</text>
+<rect class="part" x="720" y="66" width="140" height="46" rx="8"/><text x="790" y="94" text-anchor="middle">detector + OUT</text>
+<path class="flow" d="M212,89H266M384,89H536M654,89H716"/>
+<path d="M300,168H570M300,160V176M570,160V176" stroke="#e39a4a" stroke-width="2" fill="none"/><text x="435" y="190" text-anchor="middle" style="fill:#e39a4a">at least 10 rows between Q1's base and Q2's collector</text>
+<path d="M790,66V20H120V62" stroke="#ff7a7a" stroke-width="2" stroke-dasharray="6 6" fill="none"/><text x="455" y="14" text-anchor="middle" style="fill:#ff7a7a">never run a wire back from the output end past Q1</text></svg>
+<div class="grid"><div class="card diy"><h4>Do this</h4><ol>
+<li>Place IN and the potentiometer at one end, then Q1, then Q2, and the detector and OUT at the other end.</li>
+<li>Keep every lead short and flat on the board.</li>
+<li>Run GND along one rail and the supply, after the 1N5819 and the 220 Ω, along the other. If a rail breaks halfway, bridge it.</li>
+<li>Put the 10 µF and the 100 nF where the supply enters its rail, the 10 µF's stripe towards GND.</li>
+<li>With no power, check every part's rows against the schematic and check with the multimeter's continuity test that V+ does not reach GND.</li>
+<li>Mark V+ and check the cells' polarity. The 1N5819 blocks a reversed supply, so a board that draws no current may simply have its cells in backwards.</li></ol></div>
+<div class="card diy"><h4>Wind the link</h4><ol>
+<li>Wind six turns of hook-up wire, side by side, over the end of M1's coil that goes to ground, in the same direction as the coil.</li>
+<li>Twist the link's two ends together and connect them to IN and GND.</li>
+<li>M1's detector is no longer needed on the tank: board 1′ has its own.</li></ol></div></div>
+<div class="grid"><figure><img src="images/p13.jpeg" alt="Board 1 prime on a breadboard with a multimeter and two scope probes" loading="lazy"><figcaption>Board 1′ on its breadboard, with the multimeter and two ×10 probes ready.</figcaption></figure>
+<figure><img src="images/p12.jpeg" alt="The M2 bench on the lab trainer with the breadboard and M1's coil at the left edge" loading="lazy"><figcaption>The M2 bench on the lab trainer, with M1's coil at the left edge.</figcaption></figure></div></section>
+
+<section class="step rv" id="m2-trouble"><div class="tag">Milestone 2 · Step 5 · The challenge</div>
+<h2>The wiring was easy. Honest readings were not.</h2>
+<div class="tl">
+<div><b>Interference.</b> Our first readings were affected a lot by interference.</div>
+<div class="ok"><b>The fix.</b> We isolated the components from each other and increased the distance a bit. After that the circuit behaved well, and every reading in this guide comes from that setup.</div>
+<div><b>The generator's floor.</b> The first row of the detector table asks for 0.05 V from the generator. Ours could not produce it, so we discarded that row and kept the other five.</div></div>
+<p>The lab had warned us: a fraction of a picofarad from Q2's collector back to Q1's base can make the board oscillate, and a board that is wired tightly and gains a thousand-fold has plenty to feed back. This toy model shows the idea. It is an illustration, not our measurement.</p>
+<canvas class="cv" id="ic" aria-label="Toy model of a trace at TP2 that oscillates when Q2's collector is too close to Q1's base"></canvas>
+<div class="row"><span>Rows between Q1's base and Q2's collector: <b id="ikv" style="color:var(--sig)">4</b></span><input id="ik" type="range" min="2" max="20" value="4" style="max-width:380px" aria-label="Rows between Q1 base and Q2 collector"></div>
+<div class="card oops" style="margin-top:20px"><h4>Lesson</h4>Lay the board out the way the signal travels: input at one end, output at the other, leads short. When readings look wrong, try separating the parts before you change the circuit.</div></section>
+
+<section class="step rv" id="m2-measure"><div class="tag">Milestone 2 · Step 6 · Measure</div>
+<h2>Does the board really multiply the station?</h2>
+<p>Following the lab, we powered the board at 4.5 V and drove IN from the generator through a test divider: 10 kΩ from the generator to IN and 10 Ω from IN to GND. The divider passes about 1 mV for each volt from the generator, so the generator never needs more than a volt. We read TP2 with the probe and the channel both on ×10.</p>
+<h3 style="margin-top:28px">The gain, from IN to TP2</h3>
+<p>The gain is TP2's amplitude over IN's. At 0.1 V from the generator, IN is only about 100 µV, and TP2 shows about 98 mV at 1 MHz: a gain of 978. It falls toward the top of the band, from 1417 at 531 kHz to 732 at 1.6 MHz. Qucs-S shows the same downward slope with smaller numbers.</p>
+<div class="card"><div class="bars" id="gbars"></div></div>
+<div class="card scroll" style="margin-top:14px"><table><tr><th></th><th>531 kHz</th><th>1 MHz</th><th>1.6 MHz</th></tr>
+<tr><td>Qucs-S</td><td>732</td><td>665</td><td>575</td></tr>
+<tr><td>Measured</td><td><b>1417.46</b></td><td><b>977.513</b></td><td><b>732.42</b></td></tr></table></div>
+<p class="note">Table 5: M2's gain from IN to TP2, the generator at 0.1 V.</p>
+<div class="grid g3"><figure><img src="images/p10.jpeg" alt="A clean sine near 1 MHz on the OWON oscilloscope" loading="lazy"><figcaption>A clean sine near 1 MHz on the scope.</figcaption></figure>
+<figure><img src="images/p11.jpeg" alt="Instek function generator showing 1.607" loading="lazy"><figcaption>The generator at 1.6 MHz.</figcaption></figure>
+<figure><img src="images/p16.jpeg" alt="A clean sine near 1.6 MHz on the OWON oscilloscope" loading="lazy"><figcaption>The scope at 1.6 MHz.</figcaption></figure></div>
+<h3 style="margin-top:34px">The detector, at 1 MHz</h3>
+<p>Now the point of M2. The generator goes from 0.1 V to 1 V, yet IN stays below a millivolt, about a thousandth of what M1's detector needed. TP2 climbs from 97.65 mV to 791 mV, and TP3 rises above its rest.</p>
+<div class="card scroll"><table><tr><th>Generator (V)</th><th>IN (µV)</th><th>TP2's amplitude (mV)</th><th>Gain, TP2 / IN</th><th>TP3's rise (mV)</th></tr>
+<tr><td>0.1</td><td>99.9</td><td>97.65</td><td data-in="99.9" data-tp="97.65"></td><td><b>140</b></td></tr>
+<tr><td>0.2</td><td>199.8</td><td>160.25</td><td data-in="199.8" data-tp="160.25"></td><td><b>80</b></td></tr>
+<tr><td>0.3</td><td>299.7</td><td>225.48</td><td data-in="299.7" data-tp="225.48"></td><td><b>20</b></td></tr>
+<tr><td>0.5</td><td>499.5</td><td>380.85</td><td data-in="499.5" data-tp="380.85"></td><td><b>110</b></td></tr>
+<tr><td>1</td><td>999</td><td>791</td><td data-in="999" data-tp="791"></td><td><b>330</b></td></tr></table></div>
+<p class="note">Table 6: the detector at 1 MHz. We left out the 0.05 V row: our generator could not produce it.</p>
+<p>TP3's rise wobbles at the smallest drives (140, then 80, then 20 mV). From 0.3 V up it grows steadily with the drive: 20, 110, then 330 mV.</p>
+<div class="card diy"><h4>DIY tip: the RF gain control</h4>At 1 V from the generator, TP2's peaks flatten. Turn the potentiometer down until they are round again.</div>
+<h3 style="margin-top:34px">On M1's tank</h3>
+<p>Finally we joined the link back to IN, with the board away from the coil and the tuning capacitor, and drove LAB2's test loop from the generator at 0.1 V, on the coil's axis. We tuned the capacitor for the largest rise at TP3. In LAB2, M1 alone needed the loop a few centimetres away; with gain in front of the detector, the loop can sit farther.</p>
+<div class="card scroll"><table><tr><th>Tuned to (kHz)</th><th>Loop's distance for a 10 mV rise (cm)</th><th>Potentiometer's setting</th></tr>
+<tr><td><b>1,089</b></td><td id="t7d">-</td><td><b>1 kΩ</b> (fully up)</td></tr></table></div>
+<p class="note">Table 7: M1 and M2 on the test loop, the generator at 0.1 V.</p></section>
+
+<section class="step rv" id="m2-next"><div class="tag">Milestone 3</div><h2>To be continued<span class="dots"><span>.</span><span>.</span></span></h2>
+<p>M2 put gain in front of the detector. Next, the board gets soldered, and the five-pin header with its IN, OUT, LEVEL, V+ and GND connections goes on. The detector's LEVEL, taken before the 1 µF, and the audio gain that will turn the envelope into real sound are kept for the later milestones.</p>
+<div class="blocks"><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span class="done">RF gain · M2</span><i>&rarr;</i><span class="done">Detector · M2</span><i>&rarr;</i><span>Gain · later</span><i>&rarr;</i><span>Sound</span></div>
+<p class="note">This section will grow as the next milestone is built.</p></section>
 </main>
 <footer>Built by Mostafa Hany, Aya Emad and Youssef Ahmed · Systems and Biomedical Engineering, Cairo University<br>ELEG103 Analog and Digital Electronics · Fall 2026 · <a href="https://github.com/Jiro75">github.com/Jiro75</a></footer>
 <div id="lb"><img alt=""></div>
@@ -205,5 +340,62 @@ function frame(){t+=.016;const m=md.value/100,rh=H/3,A=rh*.47;x.clearRect(0,0,W,
 for(let i=0;i<=W;i++){const u=i/W,env=.5*(1+m*Math.sin(2*Math.PI*(u*1.6-t*.25))),a=env*Math.sin(2*Math.PI*(u*42-t*2.2)),r=Math.max(0,a);e=Math.max(r,e*.94);tr[0].push(a);tr[1].push(r);tr[2].push(e)}
 tr.forEach((arr,k)=>{const y0=rh*k+rh*.55;x.strokeStyle=cl[k];x.lineWidth=k==2?2.4:1.4;x.beginPath();arr.forEach((v,i)=>i?x.lineTo(i,y0-v*A):x.moveTo(i,y0-v*A));x.stroke();x.fillStyle='#8fa3b8';x.font='12px JetBrains Mono,monospace';x.fillText(nm[k],10,rh*k+16)});
 requestAnimationFrame(frame)}frame()})();
+/* ===== Milestone 2 ===== */
+const safe=f=>{try{f()}catch(e){console.error(e)}};
+/* bias calculator */
+safe(()=>{const g=i=>$(i);function c(){const b=+g('bb').value,v=+g('bv').value,rf=+g('bf').value*1e3,rc=+g('bc').value*1e3,be=.7,ie=(v-be)/(rc+rf/(b+1)),ib=ie/(b+1),ic=b*ib,vc=be+rf*ib,gm=ic/.025;
+g('bie').textContent=(ie*1e3).toFixed(3);g('bib').textContent=(ib*1e6).toFixed(2);g('bic').textContent=(ic*1e3).toFixed(3);g('bvc').textContent=vc.toFixed(4);g('bgm').textContent=(gm*1e3).toFixed(1);g('bgs').textContent=(gm*rc).toFixed(1);g('bg2').textContent=Math.round(Math.pow(gm*rc,2))}
+['bb','bv','bf','bc'].forEach(i=>g(i).oninput=c);c()});
+/* Table 6 gain column */
+safe(()=>document.querySelectorAll('td[data-in]').forEach(td=>{td.textContent=Math.round(+td.dataset.tp*1000/+td.dataset.in)}));
+/* gain bars */
+safe(()=>{const el=$('gbars'),rows=[['531 kHz',732,1417.46],['1 MHz',665,977.513],['1.6 MHz',575,732.42]];
+el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div><div class="bl"><i class="q" style="--w:${(r[1]/1500*86).toFixed(1)}%"></i><em>${r[1]}</em></div><div class="bl"><i class="m" style="--w:${(r[2]/1500*86).toFixed(1)}%"></i><em>${r[2]}</em></div></div></div>`).join('')+'<div class="leg"><span>Qucs-S</span><span class="m">Measured</span></div>'});
+/* gain demo: tiny input, amplified output, the diode's threshold */
+safe(()=>{const cv=$('gd'),x=cv.getContext('2d'),g=$('gg'),btn=document.querySelectorAll('#gp button');let W,H,t=0;
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+btn.forEach(b=>b.onclick=()=>{g.value=b.dataset.g;btn.forEach(y=>y.classList.toggle('on',y===b))});
+g.oninput=()=>btn.forEach(y=>y.classList.toggle('on',y.dataset.g===g.value));
+function frame(){t+=.04;const G=+g.value,vo=Math.min(G*.001,1.6),mid=H/2,sc=H*.42/1.5,th=.3*sc,sp=W*.3,x0=sp+30;$('gv').textContent=G;
+x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#223042';x.beginPath();x.moveTo(0,mid);x.lineTo(W,mid);x.stroke();
+x.strokeStyle='#e39a4a';x.setLineDash([6,6]);x.beginPath();x.moveTo(0,mid-th);x.lineTo(W,mid-th);x.stroke();x.setLineDash([]);
+x.font='12px JetBrains Mono,monospace';x.fillStyle='#e39a4a';x.fillText('a few tenths of a volt: where the diode starts to follow (0.3 V drawn)',10,mid-th-8);
+x.lineWidth=1.8;x.strokeStyle='#4fd1c5';x.beginPath();for(let i=10;i<=sp-20;i++){const y=mid-4*Math.sin(i/9-t*3);i==10?x.moveTo(i,y):x.lineTo(i,y)}x.stroke();
+x.strokeStyle='#8fa3b8';x.beginPath();for(let i=x0;i<=W-10;i++){const y=mid-vo*sc*Math.sin((i-x0)/9-t*3);i==x0?x.moveTo(i,y):x.lineTo(i,y)}x.stroke();
+x.fillStyle='rgba(79,209,197,.55)';for(let i=x0;i<=W-10;i++){const v=vo*Math.sin((i-x0)/9-t*3);if(v>.3)x.fillRect(i,mid-v*sc,1.5,v*sc-th)}
+x.fillStyle='#8fa3b8';x.fillText('IN: about 1 mV (not to scale)',10,H-12);x.fillText('OUT: '+(G*.001).toFixed(2)+' V peak',x0,H-12);
+$('gn').textContent=G*.001<.3?'The output stays under a few tenths of a volt: the diode sleeps and the detector hears nothing.':'The output clears the diode\'s threshold: the shaded part is what the diode can now follow.';
+requestAnimationFrame(frame)}frame()});
+/* toy model: distance between Q1's base and Q2's collector */
+safe(()=>{const cv=$('ic'),x=cv.getContext('2d'),s=$('ik');let W,H,t=0,amp=.03;
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+function frame(){t+=.06;const rows=+s.value,loop=9.5/rows,mid=H/2;$('ikv').textContent=rows;
+if(loop>1)amp=Math.min(1,amp*1.04+.004);else amp=Math.max(.03,amp*.93);
+x.clearRect(0,0,W,H);x.strokeStyle='#223042';x.lineWidth=1;x.beginPath();x.moveTo(0,mid);x.lineTo(W,mid);x.stroke();
+x.strokeStyle=loop>1?'#ff7a7a':'#4fd1c5';x.lineWidth=1.8;x.beginPath();
+for(let i=0;i<=W;i+=2){const v=amp*Math.sin(i/6-t*5)+(Math.random()-.5)*.05,y=mid-v*H*.42;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+x.font='12px JetBrains Mono,monospace';x.fillStyle='#8fa3b8';x.fillText(loop>1?'TP2: a steady sine appears with no signal in. The board is oscillating.':'TP2: only a few millivolts of noise. Calm.',10,20);
+requestAnimationFrame(frame)}frame()});
+/* board 1' schematic */
+safe(()=>{const sv=$('sch2'),W=d=>`<path class="wire" d="${d}"/>`,P=(d,c)=>`<path class="${c||'part'}" d="${d}"/>`,
+T=(x,y,s,a)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}>${s}</text>`,
+D=(x,y)=>`<circle class="fillp" cx="${x}" cy="${y}" r="3.5"/>`,
+res=(x,y,h)=>`<rect class="part" x="${x-7}" y="${y}" width="14" height="${h}"/>`,
+resH=(x,y,w)=>`<rect class="part" x="${x}" y="${y-7}" width="${w}" height="14"/>`,
+cap=(x,y)=>P(`M${x-6},${y-10}V${y+10}M${x+6},${y-10}V${y+10}`),
+capV=(x,y)=>P(`M${x-10},${y-6}H${x+10}M${x-10},${y+6}H${x+10}`),
+coil=(x,y,n)=>{let d='M'+x+','+y;for(let i=0;i<n;i++)d+='c-16,0 -16,12 0,12';return d},
+tr=(cx,cy,n)=>`<circle class="part" cx="${cx}" cy="${cy}" r="22"/>`+P(`M${cx-10},${cy-12}V${cy+12}M${cx-10},${cy-5}L${cx+8},${cy-19}L${cx+20},${cy-40}M${cx-10},${cy+5}L${cx+8},${cy+19}L${cx+20},${cy+40}`)+`<path class="fillp" d="M${cx+8},${cy+19}L${cx},${cy+18}L${cx+5},${cy+11}Z"/>`+T(cx+30,cy+4,n),
+G=(c,s)=>`<g class="st ${c} on">${s}</g>`;
+sv.innerHTML=W('M30,270H800')+T(30,290,'GND')+
+G('lnk',D(30,170)+T(38,160,'IN')+W('M30,170V190')+P(coil(30,190,4))+W('M30,238V270')+T(52,222,'link, 6 turns')+W('M30,170H75')+resH(75,170,50)+W('M125,170H159')+P('M100,140V162')+'<path class="fillp" d="M100,164L96,156L104,156Z"/>'+T(100,132,'1 kΩ pot','middle')+cap(165,170)+T(165,150,'10 nF','middle')+W('M171,170H225')+P('M180,170H220','flow'))+
+G('q1',tr(270,170,'Q1')+W('M225,170H260')+W('M225,130V170')+W('M225,130H240')+resH(240,130,35)+W('M275,130H290')+T(257,118,'100 kΩ','middle')+D(290,130)+W('M290,40V62')+res(290,62,46)+W('M290,108V130')+T(304,90,'2 kΩ')+W('M290,210V270'))+
+G('q2',W('M290,130H359')+cap(365,130)+T(365,112,'10 nF','middle')+W('M371,130H475')+D(475,130)+W('M475,130V170')+W('M475,170H510')+tr(520,170,'Q2')+W('M475,130H490')+resH(490,130,35)+W('M525,130H540')+T(507,118,'100 kΩ','middle')+D(540,130)+W('M540,40V62')+res(540,62,46)+W('M540,108V130')+T(554,90,'2 kΩ')+W('M540,210V270')+W('M540,130H590')+D(590,130)+T(590,114,'TP2','middle')+P('M380,130H470','flow'))+
+G('det',W('M590,130H620')+P('M620,116V144L650,130ZM651,116V144')+T(635,108,'1N4148','middle')+W('M651,130H820')+D(700,130)+T(700,114,'TP3 · LEVEL','middle')+D(730,130)+W('M730,130V160')+res(730,160,50)+W('M730,210V270')+T(742,190,'15 kΩ')+D(770,130)+W('M770,130V164')+capV(770,170)+W('M770,176V270')+T(784,176,'3.3 nF')+W('M820,130H829')+cap(835,130)+T(835,112,'1 µF','middle')+W('M841,130H880')+D(880,130)+T(880,114,'OUT','middle')+P('M660,130H690','flow'))+
+G('pwr',D(40,40)+T(8,64,'V+ 4.5 V')+W('M40,40H60')+P('M60,28V52L88,40ZM89,28V52')+T(75,22,'1N5819','middle')+W('M89,40H100')+resH(100,40,40)+T(120,24,'220 Ω','middle')+W('M140,40H180')+W('M180,40H560')+D(290,40)+D(540,40)+W('M180,40V62')+capV(180,70)+W('M180,76V96')+P('M170,96H190M174,101H186M178,106H182')+T(170,84,'10 µF + 100 nF','end'));
+const info={all:'Tap a part of the board to see what it does.',lnk:'The link: six turns wound over M1\'s coil take the station off the tank. The 1 kΩ potentiometer sets how much reaches Q1, and a 10 nF capacitor keeps DC out of the way.',q1:'Stage 1: a 2N3904 common-emitter stage. 2 kΩ from the supply to its collector, and 100 kΩ from its collector to its base sets its own bias.',q2:'Stage 2: the same stage again. Its collector is TP2, the amplified station, and a 10 nF capacitor passes the signal in from Q1.',det:'The detector: a 1N4148 with 15 kΩ and 3.3 nF, as in M1, but resting just conducting, held there by Q2\'s collector. TP3 is its output, also called LEVEL; OUT is the same signal through 1 µF: the sound.',pwr:'Power: three AA cells, 4.5 V, through a 1N5819 Schottky diode that blocks backwards cells and a 220 Ω, with 10 µF and 100 nF where the supply enters its rail.'};
+const pb=document.querySelectorAll('#pills2 button');
+pb.forEach(b=>b.onclick=()=>{pb.forEach(y=>y.classList.toggle('on',y===b));const s=b.dataset.s;sv.querySelectorAll('g.st').forEach(g=>g.classList.toggle('on',s==='all'||g.classList.contains(s)));$('sdesc').textContent=info[s]});});
+
 </script>
 </body></html>
