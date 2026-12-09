@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Build the Heart of an AM Radio: DIY Guide, Milestones 1 and 2</title>
-<meta name="description" content="A DIY guide to building the tuner and detector of an AM radio, with the journey and the challenges. Milestone 2 adds the amplifier.">
+<title>Build the Heart of an AM Radio: DIY Guide, Milestones 1 to 3</title>
+<meta name="description" content="A DIY guide to building the tuner and detector of an AM radio, with the journey and the challenges. Milestones 2 and 3 add the amplifier and the speaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0f14;--panel:#121923;--line:#223042;--tx:#e6edf5;--mut:#8fa3b8;--cu:#e39a4a;--sig:#4fd1c5;--bad:#ff7a7a}
@@ -59,13 +59,21 @@ canvas.cv{width:100%;height:250px;background:#0a1017;border-radius:14px;border:1
 .leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--cu)}.leg span.m:before{background:var(--sig)}
 td.dim,td.dim *{color:var(--mut)}
 
+.blocks span small{display:block;font-size:11px;color:var(--mut)}
+@keyframes cone{50%{transform:translateX(8px)}}
+#spk .cone{animation:cone .6s ease-in-out infinite}
+#spk{width:100%;max-width:340px;background:#0a1017;border-radius:12px;border:1px solid var(--line)}
+#pins,#lay3{width:100%;background:#0a1017;border-radius:14px;border:1px solid var(--line)}
+#pins .body{fill:#121923;stroke:var(--cu);stroke-width:2.5}
+#pins .num{fill:var(--tx);font-weight:600}
+
 </style></head><body>
-<nav id="nav"><a href="#top">Start</a><b>M1</b><a href="#how">How it works</a><a href="#parts">Parts</a><a href="#theory">Theory</a><a href="#predict">Predict</a><a href="#coil">Coil</a><a href="#detector">Detector</a><a href="#crisis">Instrument crisis</a><a href="#measure">Measure</a><b>M2</b><a href="#m2">Why gain</a><a href="#m2-board">Board 1&prime;</a><a href="#m2-bias">Bias</a><a href="#m2-build">Build</a><a href="#m2-trouble">Interference</a><a href="#m2-measure">Measure</a><a href="#m2-next">M3</a></nav>
+<nav id="nav"><a href="#top">Start</a><b>M1</b><a href="#how">How it works</a><a href="#parts">Parts</a><a href="#theory">Theory</a><a href="#predict">Predict</a><a href="#coil">Coil</a><a href="#detector">Detector</a><a href="#crisis">Instrument crisis</a><a href="#measure">Measure</a><b>M2</b><a href="#m2">Why gain</a><a href="#m2-board">Board 1&prime;</a><a href="#m2-bias">Bias</a><a href="#m2-build">Build</a><a href="#m2-trouble">Interference</a><a href="#m2-measure">Measure</a><b>M3</b><a href="#m3">Why audio</a><a href="#m3-parts">Parts</a><a href="#m3-audio">Audio board</a><a href="#m3-board">Board 1&prime;</a><a href="#m3-trouble">Challenge</a><a href="#m3-measure">Measure</a><a href="#m3-radio">Radio</a><a href="#m3-next">M4</a></nav>
 
 <header class="hero" id="top">
- <div><div class="tag">ELEG103 &middot; Labs 2 and 3 &middot; Milestones 1 and 2</div>
+ <div><div class="tag">ELEG103 &middot; Labs 2 to 4 &middot; Milestones 1 to 3</div>
  <h1>Build the heart of an <em>AM radio</em></h1>
- <p class="lead">A coil, a variable capacitor and one diode. This is a hands-on guide to the tuner and detector, written while we built it, including everything that went wrong on the way. Milestone 2 adds the amplifier.</p>
+ <p class="lead">A coil, a variable capacitor and one diode. This is a hands-on guide to the tuner and detector, written while we built it, including everything that went wrong on the way. Milestones 2 and 3 add the amplifier and the speaker.</p>
  <a class="btn" href="#how">Start the journey</a>
  <div class="tune"><div class="tag">Turn the knob (drag the 3D model too)</div>
  <input id="cap" type="range" min="20" max="280" value="150" aria-label="Tuning capacitance">
@@ -270,9 +278,114 @@ Turns <input class="n" id="wn" type="number" value="75"> Diameter (mm) <input cl
 <tr><td><b>1,089</b></td><td id="t7d">-</td><td><b>1 kΩ</b> (fully up)</td></tr></table></div>
 <p class="note">Table 7: M1 and M2 on the test loop, the generator at 0.1 V.</p></section>
 
-<section class="step rv" id="m2-next"><div class="tag">Milestone 3</div><h2>To be continued<span class="dots"><span>.</span><span>.</span></span></h2>
-<p>M2 put gain in front of the detector. Next, the board gets soldered, and the five-pin header with its IN, OUT, LEVEL, V+ and GND connections goes on. The detector's LEVEL, taken before the 1 µF, and the audio gain that will turn the envelope into real sound are kept for the later milestones.</p>
-<div class="blocks"><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span class="done">RF gain · M2</span><i>&rarr;</i><span class="done">Detector · M2</span><i>&rarr;</i><span>Gain · later</span><i>&rarr;</i><span>Sound</span></div>
+<section class="step rv" id="m3"><div class="tag">Milestone 3 · Step 1 · Why an audio amplifier</div>
+<h2>M2 left us with a whisper. A speaker wants a shout.</h2>
+<p>M2's detector gives the station's sound, but weakly: a few hundred millivolts at most, from a resistance of kilohms. A speaker needs <b>current, through a few ohms</b>. So every radio ends in an audio power amplifier: it takes the sound at a high resistance and hands it over at a low one. M3 adds that last block, and it also moves both boards from breadboards to solder. With it, our radio has every block of a tuned radio-frequency receiver.</p>
+<div class="blocks"><span>waves from the air</span><i>&rarr;</i><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span class="done">RF gain · M2</span><i>&rarr;</i><span class="done">Detector · M2<small>millivolts, kilohms</small></span><i>&rarr;</i><span class="done">Audio amplifier · M3</span><i>&rarr;</i><span class="done">Speaker · M3<small>volts, 8 Ω</small></span></div>
+<p>The chip we use, the LM386, was made for this. By hand, its gain is 200 from pin 2 (46 dB), and its 50 kΩ input resistance takes its share of the signal through the 10 kΩ before it: about 167 in all, or 44 dB. Slide the signal up and watch it grow.</p>
+<canvas class="cv" id="ag" aria-label="A small signal from the detector and the larger output of the audio amplifier"></canvas>
+<div class="row"><span>Signal reaching the board: <b id="agv" style="color:var(--sig)">10</b> mV, output <b id="ago" style="color:var(--cu)"></b> V</span><input id="agm" type="range" min="1" max="20" value="10" style="max-width:380px" aria-label="Signal reaching the audio board in millivolts"></div>
+<p class="note">By hand, ignoring the limit the 6 V supply puts on the output.</p></section>
+
+<section class="step rv" id="m3-parts"><div class="tag">Milestone 3 · Step 2 · Parts</div>
+<h2>The parts hunt, once more</h2>
+<div class="grid"><div><p>As in M1, finding parts took effort. M3 needs an LM386N with its socket, a 100 µH RF choke, dot boards, pin headers and cell holders, and some of them are not on every shelf. We found a place where components were laid out for anyone who needed them, and we called it the electronic version of موائد الرحمن.</p>
+<div class="card diy"><h4>DIY tip</h4>Part A's volume control (10 kΩ), 220 µF capacitor and speaker are reused here, so keep them. For tools you need a soldering iron with its stand, solder, side cutters, a multimeter, the generator and a scope with a ×10 probe.</div></div>
+<figure><img src="images/m3-electronic-maaedat-elrahman.jpeg" alt="Packets of components and a handwritten sticky note on a shelf" loading="lazy"><figcaption>The Electronic version of موائد الرحمن</figcaption></figure></div>
+<div class="card scroll"><table><tr><th>Part</th><th>Qty</th><th>Its job</th></tr>
+<tr><td>Dot boards, about 9 × 15 cm and 5 × 7 cm</td><td>1 each</td><td>One for board 1′, one for the audio board</td></tr>
+<tr><td>LM386N and an 8-pin socket</td><td>1 each</td><td>The audio amplifier</td></tr>
+<tr><td>RF choke, 100 µH</td><td>1</td><td>Keeps RF off the speaker's leads</td></tr>
+<tr><td>Male pin header, 2.54 mm, two five-pin pieces</td><td>2</td><td>The radio's header: IN, OUT, LEVEL, V+, GND</td></tr>
+<tr><td>Jumper wires, female at both ends</td><td>2</td><td>Join the two boards</td></tr>
+<tr><td>Four-AA holder, and three-AA for board 1′</td><td>1 each</td><td>Each board on its own cells</td></tr>
+<tr><td>10 µF and 0.1 µF</td><td>2 each</td><td>Gain, bypass and supply</td></tr>
+<tr><td>47 nF, 2.2 nF, 10 kΩ, 47 Ω</td><td>1 each</td><td>The input filter and the output network</td></tr>
+<tr><td>From Part A: 10 kΩ volume control, 220 µF, 8 Ω speaker</td><td>1 each</td><td>Volume, coupling, sound</td></tr>
+<tr><td>Hook-up wire</td><td>1 m</td><td>Links on the dot boards</td></tr></table></div></section>
+
+<section class="step rv" id="m3-audio"><div class="tag">Milestone 3 · Step 3 · The audio board</div>
+<h2>One chip, a few parts, and RF kept out</h2>
+<p>The LM386's gain is set by a 10 µF capacitor across pins 1 and 8. The 10 kΩ and 2.2 nF at its input, and the RF choke with its 47 Ω and 47 nF at its output, keep the station's RF out of the chip and off the speaker's leads, which run near the antenna. The sound path is short:</p>
+<div class="blocks"><span class="done">header OUT</span><i>&rarr;</i><span>volume, 10 kΩ</span><i>&rarr;</i><span>10 kΩ + 2.2 nF</span><i>&rarr;</i><span class="done">LM386, gain 200</span><i>&rarr;</i><span>choke, 47 Ω, 47 nF</span><i>&rarr;</i><span>220 µF</span><i>&rarr;</i><span class="done">speaker, 8 Ω</span></div>
+<p>Each board ends in the radio's five-pin header: IN, OUT, LEVEL, V+ and GND. The audio board takes the sound on OUT and GND, so two jumper wires join the boards, OUT to OUT and GND to GND, and its IN, LEVEL and V+ stay unconnected in M3. Each board runs on its own cells: board 1′ on three AA at V+ and GND, and the audio board on four, 6 V, at pin 6 and GND. Tap a group of pins on the chip, seen from above with its notch and dot at pin 1.</p>
+<div class="pills" id="pp"><button data-s="all" class="on">Whole chip</button><button data-s="gain">Gain, pins 1 and 8</button><button data-s="input">Input, pins 2 and 3</button><button data-s="out">Output, pin 5</button><button data-s="sup">Supply, pins 4, 6 and 7</button></div>
+<svg id="pins" viewBox="0 0 560 250" role="img" aria-label="The LM386 seen from above with its eight pins and what connects to each"></svg>
+<p class="note" id="pd">Tap a group of pins to see what connects to it.</p>
+<div class="grid"><div class="card diy"><h4>Do this: solder the audio board</h4><ol>
+<li>Solder the 8-pin socket first, not the chip.</li>
+<li>Add the parts of the schematic, then the header, then the four-cell holder's leads: red to pin 6, black to GND.</li>
+<li>Each electrolytic's stripe goes to its negative lead: the 10 µF across pins 1 and 8 with its stripe on pin 8, pin 7's 10 µF with its stripe on GND, and the 220 µF with its stripe towards the speaker.</li>
+<li>Press the LM386 into its socket, its notch and dot at the socket's pin 1.</li></ol></div>
+<div class="card diy"><h4>Soldering, safely</h4><ul>
+<li>Solder by an open window: flux smoke irritates the lungs.</li>
+<li>Keep the iron in its stand whenever it leaves your hand, and clip leads pointing down at the bench.</li>
+<li>A good joint is a smooth, shiny cone. A dull ball is a cold joint, and a blob joining two pads is a bridge.</li>
+<li>Wash your hands afterwards.</li></ul></div></div>
+<figure style="max-width:560px"><img src="images/m3-audio-board-soldered.jpeg" alt="The soldered audio board held in a hand" loading="lazy"><figcaption>The soldered audio board: the volume control, the 8-pin socket and the capacitors.</figcaption></figure></section>
+
+<section class="step rv" id="m3-board"><div class="tag">Milestone 3 · Step 4 · Board 1′ on a dot board</div>
+<h2>Same circuit, now permanent</h2>
+<p>Board 1′ moves to a dot board unchanged, with the values we used in M2. The layout rules of M2 still apply, because solder does not stop feedback: plan on paper first.</p>
+<svg id="lay3" viewBox="0 0 900 232" role="img" aria-label="Plan of board 1 prime on a dot board: header at one short edge, then RF gain control, Q1, Q2 and detector in a line">
+<rect x="20" y="20" width="860" height="180" rx="10" fill="none" stroke="#223042" stroke-width="2"/>
+<path class="wire" d="M100,36H860"/><text x="860" y="32" text-anchor="end">V+, after the 1N5819 and the 220 Ω</text>
+<path class="wire" d="M100,184H860"/><text x="860" y="180" text-anchor="end">GND</text>
+<circle class="fillp" cx="36" cy="70" r="4"/><text x="48" y="74">IN</text><circle class="fillp" cx="36" cy="94" r="4"/><text x="48" y="98">OUT</text><circle class="fillp" cx="36" cy="118" r="4"/><text x="48" y="122">LEVEL</text><circle class="fillp" cx="36" cy="142" r="4"/><text x="48" y="146">V+</text><circle class="fillp" cx="36" cy="166" r="4"/><text x="48" y="170">GND</text>
+<rect class="part" x="110" y="82" width="90" height="40" rx="8"/><text x="155" y="107" text-anchor="middle">RF gain</text>
+<rect class="part" x="270" y="82" width="80" height="40" rx="8"/><text x="310" y="107" text-anchor="middle">Q1</text>
+<rect class="part" x="540" y="82" width="80" height="40" rx="8"/><text x="580" y="107" text-anchor="middle">Q2</text>
+<rect class="part" x="700" y="82" width="100" height="40" rx="8"/><text x="750" y="107" text-anchor="middle">detector</text>
+<path class="flow" d="M204,102H266M354,102H536M624,102H696"/>
+<path d="M290,56V74M290,65H580M580,56V74" stroke="#e39a4a" stroke-width="2" fill="none"/><text x="435" y="52" text-anchor="middle" style="fill:#e39a4a">at least ten holes between Q1's base and Q2's collector</text>
+<path d="M750,126V156H44V118" stroke="#4fd1c5" stroke-width="2" stroke-dasharray="6 6" fill="none"/><text x="400" y="150" text-anchor="middle" style="fill:#4fd1c5">OUT and LEVEL run back to the header along the edge, away from Q2's collector</text>
+<text x="36" y="222">M1's link is soldered to IN and GND, beside the header.</text></svg>
+<div class="grid"><div class="card diy"><h4>Do this</h4><ol>
+<li>Draw the plan first: the header at one short edge, then the RF gain control, Q1, Q2 and the detector in a line along the board.</li>
+<li>Keep V+ along one long edge and GND along the other.</li>
+<li>Move the parts over from the breadboard one at a time, then solder the header, the cell holder's leads to V+ and GND, and M1's link, its twisted ends to IN and GND beside the header.</li>
+<li>After every few joints, look at them against the light: shiny cones, no bridges.</li>
+<li>Before any power, use the multimeter's continuity test: V+ must not reach GND on board 1′, nor pin 6 reach pin 4 on the audio board. Check each cell holder's polarity before the cells go in.</li></ol></div>
+<figure><img src="images/m3-board-dot-audio-breadboard.jpeg" alt="Board 1 prime on a dot board next to the audio circuit on a breadboard" loading="lazy"><figcaption>Board 1′ on a dot board, and the audio circuit on the breadboard.</figcaption></figure></div></section>
+
+<section class="step rv" id="m3-trouble"><div class="tag">Milestone 3 · Step 5 · The challenge</div>
+<h2>Soldered twice, and an audio board that would not speak</h2>
+<div class="tl">
+<div><b>Board 1′.</b> We soldered it twice before it worked.</div>
+<div><b>The audio board.</b> We soldered it twice too, but it still did not work.</div>
+<div class="ok"><b>The way round.</b> We shifted the audio circuit to a breadboard, and there it did its job. It stays there until we migrate to a PCB, which is already printed.</div></div>
+<figure style="max-width:620px"><img src="images/m3-successfully-amplified.jpeg" alt="An oscilloscope showing a clean 1 kHz sine from the amplifier" loading="lazy"><figcaption>Successfully Amplified !</figcaption></figure>
+<div class="card oops" style="margin-top:20px"><h4>Lesson</h4>Solder in stages and test after each one: continuity first, then power. And keep a breadboard fallback. It lets you tell a layout problem from a part problem, and it kept the radio moving while the PCB was being printed.</div></section>
+
+<section class="step rv" id="m3-measure"><div class="tag">Milestone 3 · Step 6 · Measure</div>
+<h2>Is the soldered board 1′ still the board 1′ of M2?</h2>
+<p>With the generator off, we measured what LAB3 asked of M2: the current the board draws, the rail after the 220 Ω, the collector voltages of Q1 and Q2 (the DC at TP2), and LEVEL, the detector at rest.</p>
+<div class="card scroll"><table><tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>V<sub>C1</sub> (V)</th><th>V<sub>C2</sub>, TP2 (V)</th><th>LEVEL at rest (V)</th></tr>
+<tr><td>M2, on the breadboard</td><td>2.21</td><td>3.96</td><td>1.3</td><td>1.59</td><td>0.86</td></tr>
+<tr><td>M3, soldered</td><td><b>4.87</b></td><td><b>4.04</b></td><td><b>1.34</b></td><td><b>1.25</b></td><td><b>0.78</b></td></tr></table></div>
+<p class="note">Table 4: board 1′ soldered, beside M2 on the breadboard.</p>
+<div class="grid"><div class="card"><h4>What stayed the same</h4><ul>
+<li>The rail and Q1's collector hardly moved: 3.96 to 4.04 V, and 1.3 to 1.34 V.</li>
+<li>Both collectors still sit well above the emitter and below the rail, so both stages are still active.</li>
+<li>LEVEL still rests below TP2: the detector's diode is still resting just conducting.</li></ul></div>
+<div class="card"><h4>What changed</h4><ul>
+<li>TP2 settled lower, from 1.59 to 1.25 V, and LEVEL from 0.86 to 0.78 V.</li>
+<li>The supply current is the surprise: it more than doubled, from 2.21 to 4.87 mA.</li></ul></div></div></section>
+
+<section class="step rv" id="m3-radio"><div class="tag">Milestone 3 · Step 7 · The radio speaks</div>
+<h2>A real station would have been nice. A neighbour's transmitter did the job.</h2>
+<p>We first tried for a real station. We oriented the coil 22 degrees south east to pick up Abu Zaabal, the nearest station to Giza. But the lab's settings made it a struggle to pick up any signal at all. So we leaned on a neighbour: Team 20's ESP transmitter. With the radio tuned to it, the signal came through.</p>
+<figure><img src="images/m3-final-setting.jpeg" alt="The final setting: the upright coil, board 1 prime on a dot board and the cell holders on a table" loading="lazy"><figcaption>The final setting: the upright coil, board 1′ on its dot board and the cell holders.</figcaption></figure>
+<div class="grid"><div class="card diy"><h4>Do this</h4><ol>
+<li>Stand the coil upright, and keep board 1′ and the speaker's leads away from it.</li>
+<li>Turn the volume and the RF gain control up, and tune slowly across the band.</li>
+<li>If a whistle changes as you tune, the radio is oscillating: move the speaker and its leads away from the coil, or turn the RF gain control down.</li></ol></div>
+<div class="card"><h4>How the speaker moves air</h4><p>A voice coil sits in a magnet's gap, glued to a paper cone. The amplifier's current runs across the magnet's field, and a wire carrying current I across a field B is pushed with a force F = B I ℓ. As the current alternates, the cone moves in and out and pushes the air.</p>
+<svg id="spk" viewBox="0 0 320 120" role="img" aria-label="Animated moving-coil speaker: the cone moves in and out"><rect x="40" y="25" width="50" height="70" rx="6" fill="#223042"/><text x="65" y="64" text-anchor="middle">magnet</text><g class="cone"><path class="part" d="M100,38V82M100,38L200,12V108L100,82"/><path class="part" d="M96,50H104M96,60H104M96,70H104"/></g><text x="215" y="64">cone</text><path class="flow" d="M250,40H300M250,60H300M250,80H300"/></svg></div></div></section>
+
+<section class="step rv" id="m3-next"><div class="tag">Milestone 4</div><h2>To be continued<span class="dots"><span>.</span><span>.</span></span></h2>
+<p>The radio now has every block of a tuned radio-frequency receiver, from the coil to the speaker. Next, the audio board moves from its breadboard to the PCB we already printed, and the next milestones build on both boards.</p>
+<div class="blocks"><span class="done">Tuned circuit · M1</span><i>&rarr;</i><span class="done">RF gain · M2</span><i>&rarr;</i><span class="done">Detector · M2</span><i>&rarr;</i><span class="done">Audio amplifier · M3</span><i>&rarr;</i><span class="done">Speaker · M3</span><i>&rarr;</i><span>PCB · next</span></div>
 <p class="note">This section will grow as the next milestone is built.</p></section>
 </main>
 <footer>Built by Mostafa Hany, Aya Emad and Youssef Ahmed · Systems and Biomedical Engineering, Cairo University<br>ELEG103 Analog and Digital Electronics · Fall 2026 · <a href="https://github.com/Jiro75">github.com/Jiro75</a></footer>
@@ -396,6 +509,27 @@ G('pwr',D(40,40)+T(8,64,'V+ 4.5 V')+W('M40,40H60')+P('M60,28V52L88,40ZM89,28V52'
 const info={all:'Tap a part of the board to see what it does.',lnk:'The link: six turns wound over M1\'s coil take the station off the tank. The 1 kΩ potentiometer sets how much reaches Q1, and a 10 nF capacitor keeps DC out of the way.',q1:'Stage 1: a 2N3904 common-emitter stage. 2 kΩ from the supply to its collector, and 100 kΩ from its collector to its base sets its own bias.',q2:'Stage 2: the same stage again. Its collector is TP2, the amplified station, and a 10 nF capacitor passes the signal in from Q1.',det:'The detector: a 1N4148 with 15 kΩ and 3.3 nF, as in M1, but resting just conducting, held there by Q2\'s collector. TP3 is its output, also called LEVEL; OUT is the same signal through 1 µF: the sound.',pwr:'Power: three AA cells, 4.5 V, through a 1N5819 Schottky diode that blocks backwards cells and a 220 Ω, with 10 µF and 100 nF where the supply enters its rail.'};
 const pb=document.querySelectorAll('#pills2 button');
 pb.forEach(b=>b.onclick=()=>{pb.forEach(y=>y.classList.toggle('on',y===b));const s=b.dataset.s;sv.querySelectorAll('g.st').forEach(g=>g.classList.toggle('on',s==='all'||g.classList.contains(s)));$('sdesc').textContent=info[s]});});
+
+/* ===== Milestone 3 ===== */
+/* audio gain demo, by hand: about 167 */
+safe(()=>{const cv=$('ag'),x=cv.getContext('2d'),s=$('agm');let W,H,t=0;
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
+function frame(){t+=.05;const m=+s.value,vo=m*.001*166.7,mid=H/2,sc=H*.42/4,sp=W*.3,x0=sp+30;$('agv').textContent=m;$('ago').textContent=vo.toFixed(2);
+x.clearRect(0,0,W,H);x.lineWidth=1;x.strokeStyle='#223042';x.beginPath();x.moveTo(0,mid);x.lineTo(W,mid);x.stroke();
+x.lineWidth=1.8;x.strokeStyle='#4fd1c5';x.beginPath();for(let i=10;i<=sp-20;i++){const y=mid-4*Math.sin(i/9-t*3);i==10?x.moveTo(i,y):x.lineTo(i,y)}x.stroke();
+x.strokeStyle='#e39a4a';x.beginPath();for(let i=x0;i<=W-10;i++){const y=mid-vo*sc*Math.sin((i-x0)/9-t*3);i==x0?x.moveTo(i,y):x.lineTo(i,y)}x.stroke();
+x.font='12px JetBrains Mono,monospace';x.fillStyle='#8fa3b8';x.fillText('IN: '+m+' mV from the detector (not to scale)',10,H-12);x.fillText('OUT: '+vo.toFixed(2)+' V peak, by hand',x0,H-12);
+requestAnimationFrame(frame)}frame()});
+/* LM386 pin explorer */
+safe(()=>{const sv=$('pins'),T=(x,y,s,a,c)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}${c?` class="${c}"`:''}>${s}</text>`;
+const L=[[1,'gain','10 µF to pin 8'],[2,'input','sound in, 10 kΩ + 2.2 nF'],[3,'input','0.1 µF to GND'],[4,'sup','GND']],R=[[8,'gain','10 µF to pin 1'],[7,'sup','10 µF to GND'],[6,'sup','+6 V, 0.1 µF to GND'],[5,'out','to the speaker']];
+let h='<rect class="body" x="220" y="30" width="120" height="190" rx="6"/><path d="M270,30A10,10 0 0 0 290,30" fill="#0a1017" stroke="#e39a4a" stroke-width="2.5"/><circle class="fillp" cx="236" cy="46" r="3.5"/>'+T(280,246,'LM386, from above','middle');
+L.forEach((p,i)=>{const y=62+i*48;h+=`<g class="st ${p[1]} on"><rect class="part" x="190" y="${y-7}" width="30" height="14"/>`+T(232,y+4,p[0],'start','num')+T(184,y+4,p[2],'end')+'</g>'});
+R.forEach((p,i)=>{const y=62+i*48;h+=`<g class="st ${p[1]} on"><rect class="part" x="340" y="${y-7}" width="30" height="14"/>`+T(328,y+4,p[0],'end','num')+T(376,y+4,p[2])+'</g>'});
+sv.innerHTML=h;
+const info={all:'Tap a group of pins to see what connects to it.',gain:'Pins 1 and 8: a 10 µF capacitor across them, its + on pin 1, sets the gain to 200 (46 dB).',input:'Pins 2 and 3: the sound comes in at pin 2 through 10 kΩ, with 2.2 nF to ground keeping the station\'s RF out. Pin 3 gets a 0.1 µF to GND, added on the advice of the chip\'s data sheet.',out:'Pin 5, the output: the RF choke (100 µH) with 47 Ω and 47 nF keeps RF off the speaker\'s leads, and the 220 µF passes the sound to the 8 Ω speaker, its stripe towards the speaker.',sup:'Pin 4 is GND. Pin 6 takes the four cells\' + (6 V), with a 0.1 µF to GND at the pin. Pin 7 is the bypass: a 10 µF to GND, its + on pin 7.'};
+const pb=document.querySelectorAll('#pp button');
+pb.forEach(b=>b.onclick=()=>{pb.forEach(y=>y.classList.toggle('on',y===b));const s=b.dataset.s;sv.querySelectorAll('g.st').forEach(g=>g.classList.toggle('on',s==='all'||g.classList.contains(s)));$('pd').textContent=info[s]})});
 
 </script>
 </body></html>
